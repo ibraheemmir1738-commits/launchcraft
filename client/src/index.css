@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   LAUNCHCRAFT — Obsidian Agency Design System
+   Design Movement: Dark Luxury / Obsidian Minimalism
+   Fonts: Syne (display) + DM Sans (body)
+   Accent: Electric Violet-Purple
+   ============================================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* LaunchCraft custom tokens */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --color-purple: var(--purple);
+  --color-purple-dim: var(--purple-dim);
+  --color-purple-glow: var(--purple-glow);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+}
+
+:root {
+  /* ── Core palette (dark theme always) ── */
+  --background: oklch(0.07 0.005 285);
+  --foreground: oklch(0.95 0.005 285);
+  --card: oklch(0.10 0.006 285);
+  --card-foreground: oklch(0.95 0.005 285);
+  --popover: oklch(0.10 0.006 285);
+  --popover-foreground: oklch(0.95 0.005 285);
+
+  /* Purple accent */
+  --purple: oklch(0.62 0.26 295);
+  --purple-dim: oklch(0.62 0.26 295 / 0.15);
+  --purple-glow: oklch(0.62 0.26 295 / 0.25);
+  --primary: oklch(0.62 0.26 295);
+  --primary-foreground: oklch(0.98 0 0);
+
+  /* Surfaces */
+  --surface: oklch(0.10 0.006 285);
+  --surface-raised: oklch(0.13 0.006 285);
+  --secondary: oklch(0.13 0.006 285);
+  --secondary-foreground: oklch(0.85 0.005 285);
+  --muted: oklch(0.16 0.006 285);
+  --muted-foreground: oklch(0.60 0.010 285);
+  --accent: oklch(0.62 0.26 295 / 0.12);
+  --accent-foreground: oklch(0.62 0.26 295);
+
+  /* Borders & inputs */
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.10);
+  --ring: oklch(0.62 0.26 295 / 0.50);
+  --radius: 0.5rem;
+
+  /* Destructive */
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  /* Charts */
+  --chart-1: oklch(0.62 0.26 295);
+  --chart-2: oklch(0.55 0.20 270);
+  --chart-3: oklch(0.70 0.18 310);
+  --chart-4: oklch(0.45 0.15 260);
+  --chart-5: oklch(0.75 0.22 300);
+
+  /* Sidebar */
+  --sidebar: oklch(0.10 0.006 285);
+  --sidebar-foreground: oklch(0.85 0.005 285);
+  --sidebar-primary: oklch(0.62 0.26 295);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.62 0.26 295 / 0.12);
+  --sidebar-accent-foreground: oklch(0.62 0.26 295);
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  --sidebar-ring: oklch(0.62 0.26 295 / 0.50);
+
+  /* Custom easing */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Always dark — no light variant needed */
+.dark {
+  --background: oklch(0.07 0.005 285);
+  --foreground: oklch(0.95 0.005 285);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      max-width: 1320px;
+    }
+  }
+
+  /* ── Purple glow orb ── */
+  @keyframes float-glow {
+    0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+    25% { transform: translate(20px, -30px); opacity: 0.5; }
+    50% { transform: translate(-10px, 20px); opacity: 0.7; }
+    75% { transform: translate(-25px, -15px); opacity: 0.55; }
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, oklch(0.62 0.26 295 / 0.18) 0%, transparent 70%);
+    pointer-events: none;
+    filter: blur(40px);
+    animation: float-glow 12s ease-in-out infinite;
+  }
+
+  /* ── Glass card ── */
+  .glass-card {
+    background: oklch(1 0 0 / 0.03);
+    border: 1px solid oklch(1 0 0 / 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* ── Purple gradient text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(0.80 0.18 295), oklch(0.62 0.26 295), oklch(0.55 0.22 280));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Section divider ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.12), transparent);
+  }
+
+  /* ── Accent left-border card ── */
+  .accent-card {
+    border-left: 2px solid oklch(0.62 0.26 295);
+    background: oklch(1 0 0 / 0.02);
+    border-top: 1px solid oklch(1 0 0 / 0.06);
+    border-right: 1px solid oklch(1 0 0 / 0.06);
+    border-bottom: 1px solid oklch(1 0 0 / 0.06);
+  }
+
+  /* ── CTA pulse animation ── */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 oklch(0.62 0.26 295 / 0.4); }
+    50% { box-shadow: 0 0 0 8px oklch(0.62 0.26 295 / 0); }
+  }
+
+  .pulse-cta {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  /* ── Floating WhatsApp button ── */
+  @keyframes float-wa {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .float-wa {
+    animation: float-wa 3s ease-in-out infinite;
+  }
+
+  /* ── Scroll fade-up (used with framer-motion) ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* ── Nav underline from center ── */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    right: 50%;
+    height: 1px;
+    background: oklch(0.62 0.26 295);
+    transition: left 0.25s var(--ease-out), right 0.25s var(--ease-out);
+  }
+
+  .nav-link:hover::after {
+    left: 0;
+    right: 0;
+  }
+
+  /* ── Pricing card featured glow ── */
+  .pricing-featured {
+    box-shadow: 0 0 60px oklch(0.62 0.26 295 / 0.15), 0 0 0 1px oklch(0.62 0.26 295 / 0.3);
+  }
+
+  /* ── Industry card hover ── */
+  .industry-card {
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+  }
+
+  .industry-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px oklch(0 0 0 / 0.4), 0 0 0 1px oklch(0.62 0.26 295 / 0.2);
+    border-color: oklch(0.62 0.26 295 / 0.25);
+  }
+
+  /* ── Button active scale ── */
+  .btn-press:active {
+    transform: scale(0.97);
+    transition: transform 0.16s var(--ease-out);
+  }
+
+  /* ── Loading bar animation ── */
+  @keyframes loading-bar {
+    0% { transform: scaleX(0); transform-origin: left; }
+    100% { transform: scaleX(1); transform-origin: left; }
+  }
+
+  .loading-bar {
+    animation: loading-bar 0.8s var(--ease-out) forwards;
+  }
+
+  /* ── Shimmer for skeleton ── */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
